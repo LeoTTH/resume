@@ -45,12 +45,28 @@
         </div>
     </div>
     <div class="hero">
+        <canvas id="ocean" role="img" aria-label="An angler on a sailboat casts a line above a golden fish. Follow the fish down through an ocean of JavaScript, TypeScript, Python and C++." hidden></canvas>
         <div class="intro">
             <small>Winnipeg, Canada</small>
             <h1><span data-name="Tsung-Hao">Tsung-Hao</span> <span data-name="Tseng">Tseng</span><b aria-hidden="true">.</b></h1>
             <p>Software &amp; Web Developer</p>
             <a class="action" href="#experience">Explore my journey<span aria-hidden="true"> ↓</span></a>
             <a class="talk" href="#contacts">Get in touch<span aria-hidden="true"> ↗</span></a>
+        </div>
+        <div class="sea-tools" hidden>
+            <a class="sea-hint" href="#about_me">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>
+                Scroll to dive ↓
+            </a>
+            <div class="weather" role="group" aria-label="Ocean scenes">
+                <button type="button" aria-label="Sunny" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+                <button type="button" aria-label="Windy" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8h8a2.6 2.6 0 1 0-2.6-2.6M2 12h17a2.6 2.6 0 1 0-2.6-2.6M5 16h9a2.6 2.6 0 1 1-2.6 2.6"/></svg></button>
+                <button type="button" aria-label="Rain" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 14a4 4 0 0 1 .6-7.9A6.4 6.4 0 0 1 18 7a3.8 3.8 0 0 1 1 7.4M9 13l-2 4m7-4-4 8m8-6-2 4"/></svg></button>
+                <button type="button" aria-label="Thunderstorm" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 15a4.3 4.3 0 0 1 .6-8.5A6.4 6.4 0 0 1 18 7a4 4 0 0 1 .5 8M13 10l-5 6h5l-2 6 6-8h-5z"/></svg></button>
+                <button type="button" aria-label="Sunset" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M7 17a5 5 0 0 1 10 0M12 2v6m-3-3 3 3 3-3M4 9l2 2m14-2-2 2M1 13h2m18 0h2"/></svg></button>
+                <button type="button" aria-label="Moonlight" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9.1 9.1 0 1 0 20.8 14Z"/></svg></button>
+                <button type="button" class="playback" aria-label="Pause animation"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12"/></svg></button>
+            </div>
         </div>
     </div>
     </header>
@@ -428,6 +444,7 @@
 
     <script src="animations.js"></script>
     <script src="navigation.js"></script>
+    <script src="ocean.js"></script>
 </body>
 
 </html>
