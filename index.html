@@ -13,7 +13,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
         rel="stylesheet">
-</head>
+    <link rel="stylesheet" href="cockpit.css"></head>
 
 <body>
 
@@ -22,22 +22,45 @@
         <div id="scroll-progress-fill"></div>
     </div>
 
-    <header id="top" class="content">
-        <section id="hero_title">
-            <h1>Tsung-Hao Tseng</h1>
-            <h2>
-                Aspiring Software / Web Developer | IT Student<br>
-                Automotive / Watch Enthusiast
-            </h2>
-            <p>"A fast-learning IT student with proven success across industries — from real estate
-                leadership to automotive expertise — now building software solutions in Canada."</p>
-        </section>
-        <section id="hero_image">
-            <img src="images/leo.jpg" alt="Tsung-Hao Tseng(Leo Tseng)">
-        </section>
+    <header id="top">
+        <div class="bar">
+            <a href="#top" class="brand">LT<span>//</span></a>
+            <nav aria-label="Quick links"><a href="#experience">Experience</a><a href="#technical-skills">Skills</a><a href="#contacts">Contact</a></nav>
+            <button type="button" id="sound" aria-pressed="false">SFX OFF</button>
+            <button type="button" id="radio" aria-expanded="false" aria-controls="player">▂ ▅ ▃ &nbsp; Music</button>
+        </div>
+        <div id="player" hidden>
+            <a href="https://music.apple.com/tw/playlist/日本遛狗神曲/pl.u-gxblk87s5W8mbGv?l=en-GB" target="_blank" rel="noopener">Open in Apple Music ↗</a>
+        </div>
+        <div class="stage">
+            <div class="intro">
+                <div class="label">Software / Web Developer</div>
+                <h1>Tsung-Hao<br>Tseng<span>.</span></h1>
+                <p>Aspiring Software / Web Developer | IT Student<br>Automotive / Watch Enthusiast</p>
+                <a class="primary" href="#about_me">Explore résumé &nbsp; ↓</a>
+                <a href="#contacts">Contact me ↗</a>
+            </div>
+            <div class="cluster">
+                <div class="dial">
+                    <canvas width="1200" height="1200" aria-hidden="true"></canvas>
+                    <input type="range" min="0" max="2" value="0" aria-label="Career timeline">
+                </div>
+                <div class="controls">
+                    <button type="button" id="prev" aria-label="Previous chapter">←</button>
+                    <span>Drag to explore</span>
+                    <button type="button" id="next" aria-label="Next chapter">→</button>
+                </div>
+            </div>
+        </div>
+        <a id="chapter" href="#porsche-pro" aria-live="polite">
+            <img src="images/porsche.jpg" alt="">
+            <div><small>2020 / 01</small><strong>Porsche Pro</strong></div>
+            <span>View experience ↗</span>
+        </a>
     </header>
 
-    <nav class="nav_bar">
+
+    <nav class="nav_bar" aria-label="Résumé sections">
         <ul>
             <li><a href="#about_me" class="btn">About me</a></li>
             <li><a href="#education" class="btn">Education</a></li>
@@ -50,7 +73,8 @@
 
     <main class="content">
         <section id="about_me" class="word-card">
-            <h2>About me</h2>
+            <h2>About me</h2><img class="portrait" src="images/leo.jpg" alt="Leo Tseng"><p>"A fast-learning IT student with proven success across industries — from real estate
+                leadership to automotive expertise — now building software solutions in Canada."</p>
             <p>
                 I'm an international student at Red River College Polytechnic with a
                 diverse professional background across different industries.
@@ -411,10 +435,9 @@
         <a href="#top" class="btn">Back to the top</a>
     </footer>
 
-    <!-- Anime.js v4 — CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/animejs@4.3.6/dist/bundles/anime.umd.min.js"></script>
-    <!-- Custom animations -->
     <script src="animations.js"></script>
 </body>
 
 </html>
+
+
