@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="60" viewBox="0 0 540 60">
+  <g font-family="monospace" font-size="9" font-weight="bold" fill="#3166a4">
+    <text y="8">const wave = await sea.read(); if (wave) boat.sail(wave); 01001010 0xA8 yield tide.next();</text>
+    <text y="18" fill="#077ad5">for (auto &amp;v : flow) v += wind * dt; // 1100100 float y = std::sin(t * pi) * h; 001011</text>
+    <text y="28">01101110 type Wind = { x: number; y: number }; stream.map(w =&gt; w.speed) 1010 0x0E 101010</text>
+    <text y="38" fill="#143d7b">0110 waves = [sin(x / 8 + t) for x in range(width)] 0xA43 10110110 def drift(t): return x</text>
+    <text y="48" fill="#088bda">const sky = stars.filter(s =&gt; s.glow); 11010010 0xFE export async function* voyage() {</text>
+    <text y="58">std::vector&lt;float&gt; swell; 00101101 class Boat { sail() {} } 10010 0110 await sea.read();</text>
+  </g>
+</svg>

@@ -19,6 +19,6 @@ jobs:
       - name: Validate HTML
         run: npx --yes html-validate@9.7.1 --config .github/checks/html.json index.html
       - name: Check JavaScript syntax
-        run: node --check animations.js
+        run: git ls-files -z -- "*.js" ":(exclude)node_modules/**" ":(exclude)vendor/**" | xargs -0 -n1 node --check
       - name: Check local links and assets
         run: python3 .github/checks/links.py

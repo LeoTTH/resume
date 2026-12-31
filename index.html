@@ -8,49 +8,87 @@
     <meta name="description"
         content="Resume of Tsung-Hao Tseng — Aspiring Software/Web Developer, IT Student at Red River College Polytechnic.">
     <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
-        rel="stylesheet">
+    <link rel="stylesheet" href="ocean.css">
+    <link rel="stylesheet" href="dive.css">
 </head>
 
-<body>
-
-    <!-- Scroll Progress Bar -->
-    <div id="scroll-progress" aria-hidden="true">
-        <div id="scroll-progress-fill"></div>
+<body class="ocean">
+    <canvas id="underwater" aria-hidden="true"></canvas>
+    <div id="guide">
+        <button id="fish-play" type="button" aria-label="Play with the golden fish">
+            <canvas id="fish" width="360" height="260" aria-hidden="true"></canvas>
+        </button>
+        <span id="depth" aria-hidden="true"></span>
     </div>
 
-    <header id="top" class="content">
-        <section id="hero_title">
-            <h1>Tsung-Hao Tseng</h1>
-            <h2>
-                Aspiring Software / Web Developer | IT Student<br>
-                Automotive / Watch Enthusiast
-            </h2>
-            <p>"A fast-learning IT student with proven success across industries — from real estate
-                leadership to automotive expertise — now building software solutions in Canada."</p>
-        </section>
-        <section id="hero_image">
-            <img src="images/leo.jpg" alt="Tsung-Hao Tseng(Leo Tseng)">
-        </section>
+    <header id="top">
+    <div class="bar">
+        <a class="logo" href="#top" aria-label="Tsung-Hao Tseng home">THT<span>.</span></a>
+        <button id="menu" type="button" aria-expanded="false" aria-label="Menu" aria-controls="navigation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+        </button>
+        <div id="navigation">
+            <nav aria-label="Main">
+                <a href="#about_me">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#technical-skills">Skills</a>
+                <a class="contact-link" href="#contacts">Get in touch ↗</a>
+            </nav>
+            <aside id="music" aria-label="Spotify">
+                <button id="radio" type="button" aria-expanded="false" aria-controls="player" aria-label="Spotify player" title="Spotify · Drag to move">
+                    <span class="sleeve" aria-hidden="true">
+                        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="7"/></svg>
+                    </span>
+                    <span class="music-title">Spotify</span>
+                    <span class="levels" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                </button>
+                <div id="player" hidden>
+                    <div class="player-head">
+                        <a href="https://open.spotify.com/playlist/5Z51DLpQspi6Ud0FGwtWac" target="_blank" rel="noopener">Open in Spotify ↗</a>
+                        <button type="button" id="close" aria-label="Close music player">×</button>
+                    </div>
+                    <div id="spotify-embed"></div>
+                </div>
+            </aside>
+        </div>
+    </div>
+    <div class="hero">
+        <canvas id="ocean" role="img" aria-label="An angler on a sailboat casts a line above a golden fish. Follow the fish down through an ocean of JavaScript, TypeScript, Python and C++." hidden></canvas>
+        <div class="intro">
+            <small>Winnipeg, Canada</small>
+            <h1><span data-name="Tsung-Hao">Tsung-Hao</span> <span data-name="Tseng">Tseng</span><b aria-hidden="true">.</b></h1>
+            <p>Software &amp; Web Developer</p>
+            <a class="action" href="#experience">Explore my journey<span aria-hidden="true"> ↓</span></a>
+            <a class="talk" href="#contacts">Get in touch<span aria-hidden="true"> ↗</span></a>
+        </div>
+        <div class="sea-tools" hidden>
+            <a class="sea-hint" href="#about_me">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>
+                Scroll to dive ↓
+            </a>
+            <div class="weather" role="group" aria-label="Ocean scenes">
+                <button type="button" aria-label="Sunny" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+                <button type="button" aria-label="Windy" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8h8a2.6 2.6 0 1 0-2.6-2.6M2 12h17a2.6 2.6 0 1 0-2.6-2.6M5 16h9a2.6 2.6 0 1 1-2.6 2.6"/></svg></button>
+                <button type="button" aria-label="Rain" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 14a4 4 0 0 1 .6-7.9A6.4 6.4 0 0 1 18 7a3.8 3.8 0 0 1 1 7.4M9 13l-2 4m7-4-4 8m8-6-2 4"/></svg></button>
+                <button type="button" aria-label="Thunderstorm" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 15a4.3 4.3 0 0 1 .6-8.5A6.4 6.4 0 0 1 18 7a4 4 0 0 1 .5 8M13 10l-5 6h5l-2 6 6-8h-5z"/></svg></button>
+                <button type="button" aria-label="Sunset" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M7 17a5 5 0 0 1 10 0M12 2v6m-3-3 3 3 3-3M4 9l2 2m14-2-2 2M1 13h2m18 0h2"/></svg></button>
+                <button type="button" aria-label="Moonlight" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9.1 9.1 0 1 0 20.8 14Z"/></svg></button>
+                <button type="button" class="playback" aria-label="Pause animation"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12"/></svg></button>
+            </div>
+        </div>
+    </div>
     </header>
-
-    <nav class="nav_bar">
-        <ul>
-            <li><a href="#about_me" class="btn">About me</a></li>
-            <li><a href="#education" class="btn">Education</a></li>
-            <li><a href="#technical-skills" class="btn">Technical Skills</a></li>
-            <li><a href="#experience" class="btn">Experience</a></li>
-            <li><a href="#strengths" class="btn">Strengths</a></li>
-            <li><a href="#career-objective" class="btn">Career Objective</a></li>
-        </ul>
-    </nav>
-
-    <main class="content">
-        <section id="about_me" class="word-card">
-            <h2>About me</h2>
+<div class="ticker" aria-hidden="true"><div>Software Development ✳ Web Design ✳ Automotive ✳ Real Estate ✳ IoT Solutions ✳ </div></div>
+<main class="content">
+        <section id="about_me" class="word-card chapter">
+            <div class="bio-heading">
+                <h2>About me</h2>
+                <img class="portrait" src="images/leo.jpg" alt="Leo Tseng">
+            </div>
+            <div class="bio">
+                <h3>Tsung-Hao “Leo” Tseng</h3>
+                <p>"A fast-learning IT student with proven success across industries — from real estate
+                leadership to automotive expertise — now building software solutions in Canada."</p>
             <p>
                 I'm an international student at Red River College Polytechnic with a
                 diverse professional background across different industries.
@@ -62,55 +100,9 @@
                 solutions. My goal is to grow into a software developer or web developer role in Winnipeg,
                 where I can combine technical skills with real-world experience.
             </p>
+            </div>
         </section>
-        <section id="links">
-            <figure>
-                <a href="https://www.linkedin.com/in/leo-tseng-087098192/" rel="noreferrer" target="_blank">
-                    <img src="images/internet-linkedln-media-svgrepo-com.svg" alt="LinkedIn logo" width="50">
-                </a>
-                <figcaption>
-                    <h3>
-                        <a href="https://www.linkedin.com/in/leo-tseng-087098192/" rel="noreferrer" target="_blank">
-                            LinkedIn
-                        </a>
-                    </h3>
-                </figcaption>
-            </figure>
-            <figure>
-                <a href="https://github.com/LeoTTH" rel="noreferrer" target="_blank">
-                    <img src="images/github-142-svgrepo-com.svg" alt="GitHub logo" width="50">
-                </a>
-                <figcaption>
-                    <h3>
-                        <a href="https://github.com/LeoTTH" rel="noreferrer" target="_blank">
-                            GitHub
-                        </a>
-                    </h3>
-                </figcaption>
-            </figure>
-            <figure>
-                <a href="https://www.youtube.com/@leo830806100" rel="noreferrer" target="_blank">
-                    <img src="images/youtube-168-svgrepo-com.svg" alt="YouTube logo" width="50">
-                </a>
-                <figcaption>
-                    <h3>
-                        <a href="https://www.youtube.com/@leo830806100" rel="noreferrer" target="_blank">
-                            Youtube
-                        </a>
-                    </h3>
-                </figcaption>
-            </figure>
-        </section>
-
-        <section id="contacts" class="word-card">
-            <h2>Contact</h2>
-            <ul>
-                <li>Phone: (604)735-1129</li>
-                <li id="email"><a href="mailto:leo830806@gmail.com">Email: leo830806@gmail.com</a></li>
-            </ul>
-        </section>
-
-        <section id="education" class="word-card">
+        <section id="education" class="word-card chapter">
             <h2>Education</h2>
             <ul>
                 <li class="multi-line-li">
@@ -126,9 +118,9 @@
             </ul>
         </section>
 
-        <!-- Technicak skills starts from here -->
+        <!-- Technical skills -->
 
-        <section id="technical-skills" class="word-card">
+        <section id="technical-skills" class="word-card chapter">
             <h2>Technical Skills</h2>
             <ul>
                 <li class="multi-line-li">
@@ -176,8 +168,7 @@
         <!-- Experience section starts from here. -->
 
         <section id="experience">
-            <h2>Experience</h2>
-            <section id="realtor-manager" class="image-card">
+            <section id="realtor-manager" class="image-card chapter">
                 <section class="image-card-description">
                     <h3>Realtor Manager - Sales team leadership</h3>
                     <h4>Mar 2021 - Jun 2025 . 4 yrs 4 mos</h4>
@@ -204,14 +195,14 @@
                     </ul>
                 </section>
                 <section class="image-card-img">
+                    <h2>Experience</h2>
                     <figure>
                         <img src="images/realtor04.jpg" alt="Attend award ceremony with my sales team">
-                        <figcaption>Ranked #1 in 2024 for highest average salesperson income in 2024, attended award
-                            ceremony with my team.</figcaption>
+                        <figcaption>At the awards ceremony with my team after ranking #1 for average salesperson income in 2024.</figcaption>
                     </figure>
                 </section>
             </section>
-            <section id="porsche-pro" class="image-card">
+            <section id="porsche-pro" class="image-card chapter">
                 <section class="image-card-description">
                     <h3>Porsche Pro - Automotive specialist</h3>
                     <h4>Feb 2020 - Mar 2021 . 1 yr 2 mos</h4>
@@ -244,7 +235,7 @@
                     </figure>
                 </section>
             </section>
-            <section id="iot-sales" class="image-card">
+            <section id="iot-sales" class="image-card chapter">
                 <section class="image-card-description">
                     <h3>Sales Representative — Forestanding (IoT Solutions)</h3>
                     <h4>Jul 2019 - Dec 2019 . 6 mos</h4>
@@ -276,7 +267,7 @@
                     </figure>
                 </section>
             </section>
-            <section id="realtor" class="image-card">
+            <section id="realtor" class="image-card chapter">
                 <section class="image-card-description">
                     <h3>Realtor — Real Estate Sales</h3>
                     <h4>Aug 2015 - May 2019 . 3 yrs 9 mos</h4>
@@ -296,7 +287,7 @@
                                 <li>Sales strategy &amp; closing</li>
                                 <li>Client communication &amp; negotiation</li>
                                 <li>Resilience and performance under stress</li>
-                                <li>Self-learned video making and editting, and made a YouTube channel</li>
+                                <li>Taught myself video production and editing, and started a YouTube channel</li>
                             </ul>
                         </li>
                     </ul>
@@ -308,7 +299,7 @@
                     </figure>
                 </section>
             </section>
-            <section id="farm-worker" class="image-card">
+            <section id="farm-worker" class="image-card chapter">
                 <section class="image-card-description">
                     <h3>Farm Worker - Cattle farm</h3>
                     <h4>Nov 2014 - Mar 2015 . 6 mos</h4>
@@ -339,7 +330,7 @@
                     </figure>
                 </section>
             </section>
-            <section id="kitchen-worker" class="image-card">
+            <section id="kitchen-worker" class="image-card chapter">
                 <section class="image-card-description">
                     <h3>Kitchen Team Member - Restaurant</h3>
                     <h4>May 2014 - Oct 2014 . 5 mos</h4>
@@ -366,7 +357,7 @@
                 </section>
                 <section class="image-card-img">
                     <figure>
-                        <img src="images/kitchen01.jpg" alt="With my collegue" width="200">
+                        <img src="images/kitchen01.jpg" alt="With my colleague" width="200">
                         <figcaption>With the chef.</figcaption>
                     </figure>
                 </section>
@@ -375,7 +366,7 @@
 
         <!-- Experience section ends here -->
 
-        <section id="strengths" class="word-card">
+        <section id="strengths" class="word-card chapter">
             <h2>Strengths</h2>
             <ul>
                 <li>International &amp; multicultural experience</li>
@@ -385,7 +376,7 @@
             </ul>
         </section>
 
-        <section id="career-objective" class="word-card">
+        <section id="career-objective" class="word-card chapter">
             <h2>Career Objective</h2>
             <div>
                 <h3>
@@ -400,21 +391,70 @@
                 </ul>
             </div>
         </section>
-        <section id="cta">
-            <a href="mailto:leo830806@gmail.com" class="cta-btn">
-                <img src="images/mail.svg" alt="send a mail to Tsung Hao">
-            </a>
+
+
+        <section id="contacts" class="word-card chapter">
+            <h2>Contact</h2>
+            <ul>
+                <li>Phone: (604)735-1129</li>
+                <li id="email"><a href="mailto:leo830806@gmail.com">Email: leo830806@gmail.com</a></li>
+            </ul>
+            <section id="links">
+                <figure>
+                    <a href="https://www.linkedin.com/in/leo-tseng-087098192/" rel="noreferrer" target="_blank">
+                        <img src="images/internet-linkedln-media-svgrepo-com.svg" alt="LinkedIn logo" width="50">
+                    </a>
+                    <figcaption>
+                        <h3>
+                            <a href="https://www.linkedin.com/in/leo-tseng-087098192/" rel="noreferrer" target="_blank">
+                                LinkedIn
+                            </a>
+                        </h3>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="https://github.com/LeoTTH" rel="noreferrer" target="_blank">
+                        <img src="images/github-142-svgrepo-com.svg" alt="GitHub logo" width="50">
+                    </a>
+                    <figcaption>
+                        <h3>
+                            <a href="https://github.com/LeoTTH" rel="noreferrer" target="_blank">
+                                GitHub
+                            </a>
+                        </h3>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <a href="https://www.youtube.com/@leo830806100" rel="noreferrer" target="_blank">
+                        <img src="images/youtube-168-svgrepo-com.svg" alt="YouTube logo" width="50">
+                    </a>
+                    <figcaption>
+                        <h3>
+                            <a href="https://www.youtube.com/@leo830806100" rel="noreferrer" target="_blank">
+                                Youtube
+                            </a>
+                        </h3>
+                    </figcaption>
+                </figure>
+            </section>
+            <section id="cta">
+                <a href="mailto:leo830806@gmail.com" class="cta-btn" aria-label="Send an email">
+                    Send an email ↗
+                </a>
+            </section>
         </section>
     </main>
     <footer class="content">
-        <p>Thanks for your time! Looking forward to your feedback!</p>
-        <a href="#top" class="btn">Back to the top</a>
+            <p>Thanks for your time! Looking forward to your feedback!</p>
+            <a href="#top" class="btn">Back to the top</a>
     </footer>
 
-    <!-- Anime.js v4 — CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/animejs@4.3.6/dist/bundles/anime.umd.min.js"></script>
-    <!-- Custom animations -->
+
     <script src="animations.js"></script>
+    <script src="navigation.js"></script>
+    <script src="wildlife.js"></script>
+    <script src="dive.js"></script>
+    <script src="ocean.js"></script>
 </body>
 
 </html>

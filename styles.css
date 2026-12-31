@@ -1,762 +1,266 @@
-/* ===================================================
-   Tsung-Hao Tseng — Resume Website
-   Clean & Modern CSS with anime.js animation hooks
-   =================================================== */
-
-/* ---------- Reset & Base ---------- */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+@font-face {
+    font-family: "Chakra Petch";
+    src: url("fonts/chakra-petch/chakra-petch-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("fonts/space-grotesk/space-grotesk-latin-wght-normal.woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/jetbrains-mono/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 800;
+    font-display: swap;
 }
 
-html {
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0 }
+:root {
+    --paper: #040910;
+    --ink: #f5f8ff;
+    --hot: #ffda3c;
+    --line: #334051;
+    --bar: 82px;
+    --pad: clamp(32px, 6.7vw, 180px);
+    --mono: "JetBrains Mono", monospace;
+    --display: "Chakra Petch", sans-serif;
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: var(--bar);
 }
+body { background: var(--paper); color: var(--ink); font: 17px/1.6 "Space Grotesk", sans-serif }
+a,button { color: inherit; text-decoration: none; transition: background .2s, color .2s, transform .2s }
+button { cursor: pointer; font: inherit; background: none; border: 0 }
+:is(a,button,summary):hover, li::marker { color: var(--hot) }
+:focus-visible { outline: 2px solid var(--hot); outline-offset: 4px }
+[hidden] { display: none !important }
 
-/* ===================================================
-   SCROLL PROGRESS BAR
-   =================================================== */
-#scroll-progress {
+/* Navigation */
+#top { padding-top: var(--bar) }
+.bar, nav, .player-head, #links, footer { display: flex; align-items: center }
+.bar {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: transparent;
-    z-index: 9999;
-    pointer-events: none;
+    z-index: 5;
+    inset: 0 0 auto;
+    height: var(--bar);
+    padding: 0 var(--pad);
+    justify-content: space-between;
+    background: var(--paper);
+}
+.logo { font: 700 36px/1 var(--display); letter-spacing: -.055em; text-shadow: 0 2px 8px var(--paper) }
+.logo span, h1 b, .ticker span, h2::after { color: var(--hot) }
+#menu { display: none; width: 44px; height: 44px; place-items: center }
+#menu svg { stroke: currentColor; stroke-width: 1.6; width: 24px; fill: none }
+#navigation { flex: 1 }
+nav { gap: clamp(22px,3.4vw,72px); font: 500 14px var(--mono); margin-left: 19% }
+.contact-link { margin-left: auto; padding: 11px 18px; border: 1px solid #60728c; border-radius: 6px }
+@media (min-width: 821px) and (hover: hover) {
+    nav { visibility: hidden; opacity: 0; transform: translateY(-12px); transition: opacity .2s, transform .24s, visibility .24s }
+    .bar:is(.expanded,:has(.logo:focus-visible),:has(nav:focus-within)) { box-shadow: inset 0 -1px var(--line) }
+    .bar:is(.expanded,:has(.logo:focus-visible),:has(nav:focus-within)) nav { visibility: visible; opacity: 1; transform: none }
+    main, footer { --pad: max(86px, 6.7vw) }
 }
 
-#scroll-progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #555, #333, #111);
-    border-radius: 0 2px 2px 0;
-    transition: width 0.05s linear;
+/* The desktop sleeve and the mobile menu use the same player. */
+#music { position: fixed; right: 12px; top: 59vh; z-index: 6 }
+#music.snapping { transition: left .28s ease-out, top .28s ease-out }
+#radio {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 64px;
+    height: 64px;
+    background: #0c1a2f;
+    padding: 4px;
+    border: 1px solid #4d6380;
+    border-radius: 10px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    box-shadow: 0 6px 18px #0005;
+}
+#radio:active { cursor: grabbing }
+#radio:is(:hover,[aria-expanded=true]) { border-color: var(--hot) }
+#radio > * { pointer-events: none }
+.sleeve { position: relative; display: grid; place-items: center; height: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: #102f66 }
+.sleeve svg, .sleeve img { position: absolute; width: 100%; height: 100%; object-fit: cover }
+.sleeve svg { stroke: #498edf; fill: #051329 }
+.sleeve circle:last-child { fill: var(--hot); stroke: none }
+.music-title { display: none }
+.levels {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    background: var(--hot);
+    border-radius: 50%;
+    gap: 2px;
+    padding-bottom: 7px;
+    width: 24px;
+    height: 24px;
+}
+.levels i { width: 2px; height: 6px; background: var(--paper); transform-origin: bottom }
+.levels i:nth-child(2) { height: 12px; animation-delay: -.3s }
+.levels i:nth-child(3) { height: 8px; animation-delay: -.55s }
+.levels i:nth-child(4) { height: 10px; animation-delay: -.2s }
+.playing .levels i { animation-name: beat; animation-duration: .6s; animation-iteration-count: infinite; animation-direction: alternate }
+@keyframes beat { to { transform: scaleY(.3) } }
+#player {
+    position: fixed;
+    width: min(360px, 95vw);
+    max-height: calc(100dvh - 20px);
+    overflow: auto;
+    padding: 0 12px 12px;
+    background: #0b1422;
+    border: 1px solid #35455e;
+    border-radius: 14px;
+    box-shadow: 0 16px 48px #0007;
+}
+.player-head { justify-content: space-between; padding-left: 5px; font: 13px var(--mono) }
+#close { width: 38px; height: 42px; font-size: 24px }
+#player iframe, #spotify-embed { display: block; width: 100%; height: 152px; border: 0; border-radius: 10px }
+#spotify-embed { background: #13213a; display: grid; place-items: center; font-size: 14px; color: #bacce2 }
+@media (max-width: 820px), (hover: none) {
+    :root { --bar: 68px }
+    .logo { font-size: 30px }
+    #menu { display: grid; margin-right: -10px }
+    #navigation {
+        position: absolute;
+        inset: 100% 0 auto;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        padding: 0 var(--pad) 20px;
+        max-height: calc(100dvh - var(--bar));
+        overflow-y: auto;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: transform .2s, opacity .2s, visibility .2s;
+    }
+    #menu[aria-expanded=true] + #navigation { visibility: visible; opacity: 1; transform: none }
+    nav { display: grid; gap: 0; margin: 0 }
+    nav a, .contact-link { padding: 15px 0; border: 0; margin: 0; border-top: 1px solid var(--line); border-radius: 0 }
+    .contact-link { color: var(--hot) }
+    #music, #player { position: static; width: 100%; max-height: none }
+    #radio { width: 100%; height: 54px; padding: 7px; cursor: pointer; touch-action: auto; gap: 14px }
+    .music-title { display: block; font: 14px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    .levels { position: static; flex-shrink: 0; margin: 0 8px 0 auto }
+    #player { margin-top: 10px }
 }
 
-/* ===================================================
-   SECTION HEADING UNDERLINE ANIMATION
-   =================================================== */
-.word-card h2,
-section#experience>h2 {
+/* Terminal photographs */
+.photo {
+    display: block;
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    max-width: 100%;
+    background: #232337;
+    border: 2px solid #d8d7ff;
+    box-shadow: 7px 7px #6354e7;
+    cursor: zoom-in;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: pan-y pinch-zoom;
+}
+.photo::before {
+    content: "● ● ●  " attr(data-file);
+    color: #f5f3ff;
+    display: block;
+    padding: 9px 12px;
+    height: 38px;
+    text-align: left;
+    font: 600 12px/20px var(--mono);
+    white-space: pre;
     overflow: hidden;
+    text-overflow: ellipsis;
 }
-
-/* Animated underline bar — grows on scroll-reveal */
-.h2-underline-bar {
-    display: block;
-    width: 0;
-    height: 3px;
-    background: #333;
-    border-radius: 2px;
-    margin-top: 8px;
-    transition: width 0.8s cubic-bezier(.25, .8, .25, 1);
+.photo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 65vh; filter: grayscale(1) contrast(1.1) brightness(1.12); transition: filter .5s; pointer-events: none }
+.photo::after {
+    content: "";
+    position: absolute;
+    inset: 38px 0 0;
+    background: repeating-linear-gradient(#998dff 0 3px, #756acc 3px 5px);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    transition: opacity .5s;
 }
+.photo.revealed::after { opacity: 0 }
+.photo.revealed img { filter: none }
+.photo.revealed { cursor: zoom-out }
+.profile { max-width: min(100%, 470px) }
 
-.h2-underline-bar.revealed {
-    width: 60px;
-}
-
-/* Paragraph text reveal — words fade in */
-.word-reveal-container .word-span {
-    display: inline-block;
-    opacity: 0;
-    transform: translateY(8px);
-}
-
-body {
-    font-family: "Google Sans", "Inter", system-ui, sans-serif;
-    line-height: 1.65;
-    color: #2d2d2d;
-    background-color: #f7f7f8;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-}
-
-/* ---------- Utility: content wrapper ---------- */
-.content {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 0 5%;
-}
-
-/* ---------- Links ---------- */
-a {
-    text-decoration: none;
-    color: #3a3a3a;
-    transition: color 0.35s ease, text-shadow 0.35s ease;
-}
-
-a:hover {
-    color: #111;
-    text-shadow: none;
-}
-
-a:active {
-    color: #666;
-}
-
-/* ---------- Lists (generic) ---------- */
-li {
-    margin: 6px 0;
-    font-weight: 500;
-    transition: transform 0.4s cubic-bezier(.25, .8, .25, 1), color 0.3s ease;
-}
-
-li:hover {
-    transform: translateX(8px);
-    color: #111;
-}
-
-/* ===================================================
-   HEADER / HERO
-   =================================================== */
-header#top {
-    padding-top: 60px;
-    padding-bottom: 40px;
-    min-height: 60vh;
-    display: flex;
-    align-items: center;
-}
-
-section#hero_title h1 {
-    font-size: clamp(2.4rem, 5vw, 4.2rem);
-    font-weight: 900;
-    color: #1a1a1a;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    margin-bottom: 12px;
-}
-
-section#hero_title h2 {
-    font-size: clamp(1rem, 2vw, 1.3rem);
-    color: #444;
-    font-weight: 600;
-    margin-bottom: 18px;
-    overflow-wrap: break-word;
-    white-space: normal;
-}
-
-section#hero_title p {
-    font-weight: 500;
-    font-size: 1rem;
-    color: #555;
-    max-width: 540px;
-    line-height: 1.7;
-    font-style: italic;
-    border-left: 3px solid #c0c0c0;
-    padding-left: 16px;
-}
-
-/* Hero Image */
-section#hero_image {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    /* JS will set opacity:0 before animating */
-}
-
-section#hero_image img {
-    display: block;
-    width: clamp(160px, 22vw, 320px);
-    border-radius: 50%;
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
-    transition: transform 0.6s cubic-bezier(.25, .8, .25, 1), box-shadow 0.6s ease;
-}
-
-section#hero_image img:hover {
-    transform: scale(1.06);
-    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.18);
-}
-
-/* ===================================================
-   NAVIGATION BAR
-   =================================================== */
-.nav_bar {
-    width: 100%;
-    padding: 0;
-    margin: 0;
-    font-family: "Google Sans", sans-serif;
-    z-index: 1000;
-    background: rgba(247, 247, 248, 0.85);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-    position: sticky;
-    top: 0;
-    transition: box-shadow 0.3s ease;
-}
-
-.nav_bar.scrolled {
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
-}
-
-.nav_bar ul {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
+/* Resume */
+.ticker { background: #0c1a2f; white-space: nowrap; overflow: hidden; font: 700 24px/74px var(--display) }
+.ticker div { width: max-content; animation: roll 40s linear infinite }
+.ticker span { margin: 0 3vw }
+@keyframes roll { to { transform: translateX(-50%) } }
+footer { padding-inline: var(--pad) }
+h2 { font: 700 clamp(40px, 6.4vw, 140px)/1.08 var(--display); letter-spacing: -.045em; margin-bottom: 4vw }
+h2::after { content: "." }
+h3 { font-size: clamp(22px, 2.2vw, 42px); line-height: 1.18; letter-spacing: -.035em; margin-bottom: 14px }
+small, h4, figcaption { font: 13px/1.55 var(--mono) }
+h4 { margin-bottom: 6px; color: #a0cfff }
+h5 { font-size: 16px; margin: 18px 0 6px }
+li { margin-left: 1.2em }
+.word-card > ul, details > ul { list-style: none }
+.word-card > ul > li, details > ul > li { margin: 0 }
+#about_me h2 { margin-bottom: 20px }
+#about_me p:first-of-type { font-size: 1.25em; letter-spacing: -.025em; margin-bottom: 15px }
+.word-card > ul > li { border-top: 1px solid var(--line); padding: 22px 0 }
+.image-card-img { grid-area: 1/1; container-type: inline-size }
+.years {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
     gap: 6px;
-    padding: 14px 5%;
-    max-width: 1140px;
-    margin: 0 auto;
-    justify-content: center;
+    margin-bottom: clamp(16px, 2.4svh, 28px);
 }
-
-.nav_bar li {
-    margin: 0;
+.years a {
+    font: 500 clamp(11px, 3.9cqw, 13px)/1.3 var(--mono);
+    padding: 10px 0;
+    border: 1px solid #52769b;
+    border-radius: 6px;
+    text-align: center;
+    white-space: nowrap;
 }
-
-.nav_bar li:hover {
-    transform: none;
+@container (min-width: 420px) {
+    .years { grid-template-columns: repeat(6, minmax(0,1fr)) }
+    .years a { font-size: clamp(11px, 2.45cqw, 14px); padding-block: 8px }
 }
-
-.btn {
-    display: inline-block;
-    color: #f5f5f5;
-    padding: 8px 18px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    text-decoration: none;
-    background-color: #2d2d2d;
-    border-radius: 8px;
-    transition: all 0.35s cubic-bezier(.25, .8, .25, 1);
-    letter-spacing: 0.01em;
-}
-
-.btn:hover {
-    transform: translateY(-3px);
-    background-color: #444;
-    color: #fff;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-    border-radius: 8px;
-    font-weight: 600;
+.years a[aria-current], .years a:hover {
+    background: var(--hot);
+    border-color: var(--hot);
+    color: var(--paper);
     text-shadow: none;
 }
-
-.btn:active {
-    transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+.image-card-description p { font-size: clamp(18px,1.5vw,28px); line-height: 1.35; letter-spacing: -.025em; margin-top: 18px }
+figcaption { margin-top: 16px; color: #b9cbe4 }
+summary { cursor: pointer; font-weight: bold; display: list-item; margin: 16px 0 0; width: fit-content }
+#career-objective h3 { max-width: 850px; margin-bottom: 24px }
+#contacts li { font-size: clamp(16px,2.5vw,48px); letter-spacing: -.03em; padding: 12px 0; overflow-wrap: anywhere }
+#links { gap: 2vw; flex-wrap: wrap }
+#links figure { display: flex; gap: 8px; align-items: center }
+#links img { width: 30px; height: 30px; display: block; filter: grayscale(1) brightness(0) invert(.94) }
+#links h3 { font: 600 16px var(--mono); margin: 0 }
+#links figcaption { margin: 0; color: inherit }
+#cta { border-top: 1px solid var(--line); padding-top: clamp(28px, 3.5vw, 56px) }
+.cta-btn { display: inline-block; padding: 14px 26px; font-weight: 700 }
+footer { justify-content: space-between; gap: 20px; font-size: 14px; padding-block: 30px }
+@media (max-width: 1000px) {
+    :root { --pad: 5vw }
 }
-
-/* ===================================================
-   SECTIONS — WORD CARDS
-   =================================================== */
-.word-card {
-    margin: 0 auto;
-    padding: 48px 0;
-    max-width: 1140px;
-    border-bottom: 1px solid #e8e8e8;
-    /* JS will set initial animation state */
+@media (max-width: 720px) {
+    :root { --pad: 6vw }
+    .ticker { font-size: 18px; line-height: 55px }
+    h2 { margin-bottom: 24px }
+    #links img { width: 22px; height: 22px }
+    footer { flex-wrap: wrap }
 }
-
-.word-card h2 {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: #1a1a1a;
-    margin-bottom: 16px;
-    position: relative;
-    padding-bottom: 10px;
-}
-
-/* h2 underline is now handled by .h2-underline-bar in JS */
-
-.word-card p {
-    font-weight: 500;
-    line-height: 1.75;
-    color: #444;
-}
-
-.word-card ul {
-    list-style: none;
-    padding: 0;
-}
-
-.word-card li {
-    padding: 2px 0;
-    margin: 4px 0;
-}
-
-/* ===================================================
-   SOCIAL LINKS
-   =================================================== */
-section#links {
-    margin: 0 auto;
-    padding: 32px 0 48px;
-    max-width: 1140px;
-    display: flex;
-    gap: 40px;
-    justify-content: center;
-    /* JS will set initial animation state */
-}
-
-section#links figure {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: transform 0.4s cubic-bezier(.25, .8, .25, 1);
-    cursor: pointer;
-}
-
-section#links figure:hover {
-    transform: translateY(-6px);
-}
-
-section#links figure img {
-    width: 44px;
-    height: 44px;
-    opacity: 0.75;
-    transition: opacity 0.3s ease;
-}
-
-section#links figure:hover img {
-    opacity: 1;
-}
-
-section#links figcaption h3 {
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-top: 8px;
-}
-
-/* ===================================================
-   CONTACTS
-   =================================================== */
-section#contacts {
-    padding-bottom: 48px;
-}
-
-section#contacts ul {
-    padding-left: 0;
-}
-
-section#contacts li {
-    padding: 4px 0;
-}
-
-section#contacts li#email:hover {
-    transform: translateY(-3px) translateX(0);
-}
-
-/* ===================================================
-   EDUCATION & TECH SKILLS
-   =================================================== */
-.multi-line-li {
-    margin-bottom: 28px !important;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #eee;
-}
-
-.multi-line-li:last-child {
-    border-bottom: none;
-}
-
-.multi-line-li h3 {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #222;
-}
-
-.multi-line-li h4 {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: #666;
-    margin-top: 4px;
-}
-
-.multi-line-li p {
-    font-size: 0.92rem;
-    color: #777;
-    margin-top: 4px;
-}
-
-.multi-line-li ul {
-    margin-top: 8px;
-    list-style: disc;
-    padding-left: 20px;
-}
-
-.multi-line-li ul li {
-    font-size: 0.93rem;
-    color: #555;
-    margin: 3px 0;
-}
-
-/* ===================================================
-   EXPERIENCE SECTION
-   =================================================== */
-section#experience {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 48px 0 24px;
-}
-
-section#experience>h2 {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: #1a1a1a;
-    margin-bottom: 32px;
-    padding-bottom: 10px;
-    position: relative;
-    /* JS will set initial animation state */
-}
-
-/* experience h2 underline is now handled by .h2-underline-bar in JS */
-
-/* Experience Image Cards */
-.image-card {
-    margin-bottom: 56px;
-    padding: 32px;
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.05);
-    transition: box-shadow 0.4s ease, transform 0.4s ease;
-    /* JS will set initial animation state */
-}
-
-.image-card:hover {
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    transform: translateY(-2px) !important;
-}
-
-.image-card ul {
-    list-style: none;
-    padding-left: 0;
-}
-
-.image-card h3 {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: #1a1a1a;
-    margin-bottom: 6px;
-}
-
-.image-card h4 {
-    font-size: 0.92rem;
-    font-weight: 500;
-    color: #777;
-    margin-bottom: 4px;
-}
-
-.image-card h5 {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #333;
-    margin-top: 16px;
-    margin-bottom: 6px;
-}
-
-.image-card li {
-    font-size: 0.93rem;
-    color: #555;
-    margin: 3px 0;
-}
-
-.image-card-description {
-    flex: 1;
-    padding-right: 24px;
-}
-
-.image-card-img {
-    flex-shrink: 0;
-}
-
-.image-card-img figure {
-    margin: 0;
-    font-weight: 500;
-    text-align: center;
-}
-
-.image-card img {
-    width: 100%;
-    max-width: 380px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    transition: transform 0.5s cubic-bezier(.25, .8, .25, 1), box-shadow 0.5s ease;
-}
-
-.image-card img:hover {
-    transform: scale(1.03);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
-}
-
-.image-card figcaption {
-    font-size: 0.88rem;
-    color: #888;
-    font-style: italic;
-    line-height: 1.5;
-}
-
-/* ===================================================
-   STRENGTHS
-   =================================================== */
-section#strengths li {
-    position: relative;
-    padding-left: 20px;
-}
-
-section#strengths li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: #888;
-    font-weight: 700;
-}
-
-/* ===================================================
-   CAREER OBJECTIVE
-   =================================================== */
-section#career-objective h3 {
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: #333;
-    line-height: 1.6;
-    margin-bottom: 12px;
-}
-
-section#career-objective ul {
-    padding-left: 0;
-}
-
-section#career-objective li {
-    position: relative;
-    padding-left: 20px;
-    margin: 6px 0;
-}
-
-section#career-objective li::before {
-    content: '✦';
-    position: absolute;
-    left: 0;
-    color: #999;
-    font-size: 0.75rem;
-}
-
-/* ===================================================
-   CTA (Floating Email Button)
-   =================================================== */
-section#cta {
-    text-align: center;
-    padding: 40px 0;
-}
-
-.cta-btn img {
-    position: fixed;
-    bottom: 32px;
-    right: 32px;
-    width: 52px;
-    height: 52px;
-    padding: 12px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
-    z-index: 1500;
-    transition: transform 0.35s cubic-bezier(.25, .8, .25, 1), box-shadow 0.35s ease;
-    cursor: pointer;
-}
-
-.cta-btn img:hover {
-    transform: translateY(-4px) scale(1.08);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
-}
-
-/* ===================================================
-   FOOTER
-   =================================================== */
-footer {
-    padding: 28px 5%;
-    background: #eee;
-    border-radius: 20px 20px 0 0;
-    text-align: center;
-}
-
-footer p {
-    font-weight: 700;
-    color: #444;
-    margin-bottom: 8px;
-}
-
-footer a.btn {
-    display: inline-block;
-    font-size: 0.85rem;
-    padding: 8px 20px;
-}
-
-/* ===================================================
-   RESPONSIVE — DESKTOP (>= 900px)
-   =================================================== */
-@media (min-width: 900px) {
-    header#top {
-        display: flex;
-        flex-direction: row;
-        gap: 40px;
-        padding-top: 80px;
-        padding-bottom: 60px;
-    }
-
-    section#hero_title {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        flex: 3;
-        order: 2;
-    }
-
-    section#hero_image {
-        flex: 2;
-        order: 1;
-    }
-
-    .nav_bar ul {
-        justify-content: flex-start;
-        flex-wrap: nowrap;
-        gap: 8px;
-        padding: 12px 5%;
-    }
-
-    .word-card {
-        display: flex;
-        flex-direction: row;
-        gap: 40px;
-        padding: 56px 5%;
-    }
-
-    .word-card h2 {
-        flex: 0 0 200px;
-    }
-
-    .word-card p,
-    .word-card ul,
-    .word-card div {
-        flex: 1;
-    }
-
-    section#links {
-        justify-content: flex-start;
-        gap: 56px;
-        padding-left: 5%;
-    }
-
-    .image-card {
-        display: flex;
-        flex-direction: row;
-        align-items: flex-start;
-        gap: 32px;
-    }
-
-    .image-card-description {
-        flex: 1;
-        padding-right: 0;
-    }
-
-    .image-card-img {
-        flex: 0 0 40%;
-        max-width: 400px;
-    }
-
-    .image-card-img figure {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    section#career-objective div {
-        flex: 1;
-    }
-}
-
-/* ===================================================
-   RESPONSIVE — MOBILE (<= 600px)
-   =================================================== */
-@media (max-width: 600px) {
-    .content {
-        padding: 0 6%;
-    }
-
-    header#top {
-        flex-direction: column-reverse;
-        text-align: center;
-        padding-top: 40px;
-    }
-
-    section#hero_title p {
-        border-left: none;
-        padding-left: 0;
-        text-align: center;
-    }
-
-    section#hero_title h1 {
-        font-size: 2rem;
-    }
-
-    .nav_bar ul {
-        gap: 4px;
-        padding: 10px 4%;
-    }
-
-    .btn {
-        padding: 6px 12px;
-        font-size: 0.82rem;
-    }
-
-    .image-card {
-        padding: 20px;
-    }
-
-    section#links {
-        gap: 24px;
-    }
-}
-
-/* ===================================================
-   ANIMATION HELPERS (used by anime.js)
-   =================================================== */
-/* Animation states are managed by JS for progressive enhancement */
-.js-loaded .anim-target {
-    opacity: 0;
-    transform: translateY(40px);
-}
-
-/* Skill tag pill style for tech skills section */
-section#technical-skills .multi-line-li ul li {
-    display: inline-block;
-    background: #f0f0f0;
-    padding: 4px 14px;
-    border-radius: 20px;
-    margin: 4px 4px;
-    font-size: 0.88rem;
-    color: #444;
-    transition: background 0.3s ease, transform 0.3s ease;
-}
-
-section#technical-skills .multi-line-li ul li:hover {
-    background: #e0e0e0;
-    transform: translateY(-2px) translateX(0);
-}
-
-/* Core Strengths list items in tech section */
-section#technical-skills>ul>li:last-child ul li {
-    display: inline-block;
-    background: #f0f0f0;
-    padding: 4px 14px;
-    border-radius: 20px;
-    margin: 4px 4px;
-    font-size: 0.88rem;
-    transition: background 0.3s ease, transform 0.3s ease;
-}
-
-/* h2 underline animations are managed by JS */
-
-/* Subtle page-level divider gradient */
-main.content::before {
-    content: '';
-    display: block;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #ddd, transparent);
-    margin-bottom: 0;
+@media (prefers-reduced-motion: reduce) {
+    :root { scroll-behavior: auto }
+    *, *::before, *::after { animation: none !important; transition: none !important }
 }
