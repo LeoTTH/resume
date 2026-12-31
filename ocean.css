@@ -1,0 +1,186 @@
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    padding-inline: var(--pad);
+    min-height: max(564px, 100svh - var(--bar));
+    padding-block: 0;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 57% 56% at 12% 37%, #040911fa 9%, #040911b0 56%, transparent 84%),
+        linear-gradient(0deg, #02070ff0, transparent 19%);
+}
+#ocean {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    touch-action: pan-y pinch-zoom;
+}
+.hero .intro {
+    position: relative;
+    z-index: 2;
+    font-weight: 600;
+    padding: 32px 0 clamp(166px, 27svh, 380px);
+    pointer-events: none;
+}
+.intro small {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-transform: uppercase;
+    color: var(--hot);
+    font: 600 clamp(12px, .92vw, 16px)/1.4 var(--mono);
+    letter-spacing: .13em;
+}
+.intro small::before {
+    content: "";
+    display: block;
+    background: currentColor;
+    width: 16px;
+    height: 18px;
+    box-shadow: none;
+    border-radius: 0;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 18' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M14 7Q14 11 8 17Q2 11 2 7a6 6 0 0 1 12 0Z'/%3E%3Ccircle cx='8' cy='7' r='2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+h1 {
+    font: 700 clamp(58px, min(8.3vw, 12.2svh), 185px)/.98 var(--display);
+    letter-spacing: -.038em;
+    margin: .17em 0 .23em -.03em;
+}
+h1 span { position: relative; display: inline-block }
+h1 span:first-child { display: block; width: max-content }
+h1 b { font-weight: 700 }
+@supports (background-clip: text) {
+    h1 span::after {
+        content: attr(data-name);
+        content: attr(data-name) / "";
+        position: absolute;
+        inset: 0;
+        padding: .17em .1em;
+        margin: -.17em -.1em;
+        color: transparent;
+        background: url("images/stream.svg") repeat;
+        white-space: nowrap;
+        background-clip: text;
+        mask-image: linear-gradient(105deg, #0005 32%, #000e 49%, #0005 62%);
+        mask-size: 330% 100%;
+        animation: data-stream 24s linear infinite, sweep 5s ease-in-out infinite;
+    }
+    h1 span:last-of-type::after { animation-delay: -11s, -.55s; animation-direction: reverse, normal }
+    @keyframes data-stream { to { background-position: -540px 0 } }
+    @keyframes sweep { from { mask-position: 100% 0 } to { mask-position: 0 0 } }
+    .paused h1 span::after { animation-play-state: paused }
+}
+.intro p {
+    font-weight: 400;
+    color: #c0cfe3;
+    font-size: clamp(21px, 2vw, 40px);
+    letter-spacing: -.025em;
+    margin-bottom: clamp(24px, 2.35vw, 48px);
+}
+.intro a span { display: none }
+.intro a {
+    pointer-events: auto;
+    font-size: clamp(15px, 1.1vw, 20px);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    vertical-align: middle;
+}
+.action, .cta-btn {
+    background: var(--hot);
+    color: #070d15;
+    border-radius: 7px;
+}
+.action { padding: 15px 23px; margin-right: 2vw }
+:is(.action,.cta-btn):hover { background: #ffe775; color: #070d15; transform: translateY(-2px) }
+.talk { border: 0; padding: 12px 0; margin: 0 }
+.intro a::after {
+    content: "";
+    width: 19px;
+    height: 19px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.7'%3E%3Cpath d='M10 2v15m-6-6 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.intro .talk::after { transform: rotate(-135deg) }
+.sea-tools:not([hidden]) {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: absolute;
+    inset: auto var(--pad) clamp(24px, 4.6svh, 65px);
+    pointer-events: none;
+}
+.sea-tools svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; width: 21px; height: 21px }
+.sea-hint { display: flex; align-items: center; gap: 10px; color: #bbcee7; font: 13px var(--mono); letter-spacing: .04em }
+.sea-hint svg { width: 18px }
+.weather {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #050e1eef;
+    border: 1px solid #3a5272;
+    padding: 6px;
+    border-radius: 36px;
+}
+.weather button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    color: #c2d4eb;
+}
+.weather button:hover { background: #132945 }
+.weather button[aria-pressed=true] { color: var(--paper); background: var(--hot) }
+.weather .playback { margin-left: 13px }
+.playback::before { content: ""; position: absolute; left: -9px; height: 21px; border-left: 1px solid #53687f }
+.playback svg { stroke-width: 3; width: 18px }
+.weather button:is(:focus-visible,:hover)::after {
+    content: attr(aria-label);
+    position: absolute;
+    bottom: calc(100% + 15px);
+    background: #0c1c31;
+    color: var(--ink);
+    border-radius: 5px;
+    font-size: 13px;
+    padding: 5px 10px;
+    white-space: nowrap;
+}
+.weather .playback::after { right: 0 }
+@media (max-width: 1000px) {
+    .action { padding: 13px 15px }
+}
+@media (max-width: 720px), (max-aspect-ratio: 9/10) {
+    .hero { min-height: max(656px, 100svh - var(--bar)); display: flex; flex-direction: column; align-items: start; justify-content: start }
+    .hero .intro { padding: clamp(16px, 3svh, 46px) 0 0 }
+    .hero::after { background: linear-gradient(#040911c0, transparent 50%, transparent 84%, #02070fda) }
+    h1 { font-size: clamp(46px, min(15.8vw, 9svh), 94px) }
+    .intro small { font-size: 11px }
+    .intro p { font-size: 20px; margin-bottom: 18px }
+    .intro a { font-size: 14px; gap: 7px }
+    .action { margin-right: 4vw }
+    .sea-hint { display: none }
+    .sea-tools:not([hidden]) { justify-content: center; bottom: 20px }
+    .weather { gap: 1px; padding: 4px }
+    .weather button { width: min(12vw, 44px); height: min(12vw, 44px) }
+    .weather button:first-child::after { left: 0 }
+}
+@media (min-width: 721px) and (max-aspect-ratio: 9/10) {
+    .intro p { font-size: 26px }
+    .hero .intro { padding-top: 6svh }
+}
+@media (max-width: 370px) {
+    .intro a { font-size: 12px }
+    .action { padding-inline: 9px; margin-right: 2vw }
+}
