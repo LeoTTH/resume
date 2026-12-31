@@ -42,3 +42,45 @@ for (const phrase of [...phrases, ...phrases]) {
     star.textContent = '✳'
     marquee.append(star, phrase)
 }
+
+// Keep one original image and fade the scan lines and tint together.
+for (const image of document.querySelectorAll('.portrait, .image-card-img img')) {
+    const photo = document.createElement('button')
+    photo.type = 'button'
+    photo.className = 'photo'
+    photo.dataset.file = '~/tht/' + image.getAttribute('src').split('/').pop()
+    photo.setAttribute('aria-label', 'Show original photo — ' + image.alt)
+    image.draggable = false
+    if (image.classList.contains('portrait')) photo.classList.add('profile')
+    image.replaceWith(photo)
+    photo.append(image)
+
+    let timer, start
+    function release() {
+        clearTimeout(timer)
+        start = null
+        photo.classList.remove('revealed')
+    }
+    photo.addEventListener('contextmenu', event => event.preventDefault())
+    photo.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') photo.classList.add('revealed')
+    })
+    photo.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'mouse' || !event.isPrimary) return
+        photo.setPointerCapture(event.pointerId)
+        start = { x: event.clientX, y: event.clientY }
+        timer = setTimeout(() => photo.classList.add('revealed'), 330)
+    })
+    photo.addEventListener('pointermove', event => {
+        if (start && Math.hypot(start.x - event.clientX, start.y - event.clientY) > 12) release()
+    })
+    photo.addEventListener('pointerup', event => {
+        if (event.pointerType !== 'mouse') release()
+    })
+    photo.addEventListener('pointercancel', release)
+    photo.addEventListener('pointerleave', release)
+    photo.addEventListener('blur', release)
+    photo.addEventListener('click', event => {
+        if (event.detail === 0) photo.classList.toggle('revealed')
+    })
+}
