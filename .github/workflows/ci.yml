@@ -22,4 +22,3 @@ jobs:
         run: git ls-files -z -- "*.js" ":(exclude)node_modules/**" ":(exclude)vendor/**" | xargs -0 -n1 node --check
       - name: Check local links and assets
         run: python3 .github/checks/links.py
-
