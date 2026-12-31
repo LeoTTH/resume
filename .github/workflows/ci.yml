@@ -1,0 +1,24 @@
+name: Portfolio CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate portfolio
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate HTML
+        run: npx --yes html-validate@9.7.1 --config .github/checks/html.json index.html
+      - name: Check JavaScript syntax
+        run: node --check animations.js
+      - name: Check local links and assets
+        run: python3 .github/checks/links.py
