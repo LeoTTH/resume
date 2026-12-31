@@ -1,3 +1,30 @@
+/* Keep the document as the single scroll surface for keyboard, touch and anchors. */
+html { background: var(--paper) }
+body { background: transparent }
+#top { background: var(--paper) }
+.sea-hint { pointer-events: auto; min-height: 44px }
+#underwater, #guide { position: fixed; pointer-events: none }
+#underwater { inset: 0; width: 100%; height: 100%; z-index: -1 }
+#guide {
+    z-index: 3;
+    width: clamp(106px, 12.6vw, 206px);
+    left: 46%;
+    top: 83svh;
+    translate: -50% -50%;
+    filter: drop-shadow(0 2px 6px #01060c);
+}
+#fish-play { display: block; width: 100%; pointer-events: auto; touch-action: pan-y pinch-zoom; border-radius: 50% }
+#fish-play:disabled { pointer-events: none }
+#fish { display: block; width: 100%; height: auto }
+#depth {
+    position: absolute;
+    inset: auto 0 0;
+    color: #afdcff;
+    text-align: center;
+    font: 500 12px var(--mono);
+    letter-spacing: .08em;
+    text-shadow: 0 1px 4px #000;
+}
 .bar { transition: background-color .45s }
 .submerged .bar:not(.expanded) { background-color: #020b19 }
 .ticker {

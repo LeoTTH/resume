@@ -13,6 +13,14 @@
 </head>
 
 <body class="ocean">
+    <canvas id="underwater" aria-hidden="true"></canvas>
+    <div id="guide">
+        <button id="fish-play" type="button" aria-label="Play with the golden fish">
+            <canvas id="fish" width="360" height="260" aria-hidden="true"></canvas>
+        </button>
+        <span id="depth" aria-hidden="true"></span>
+    </div>
+
     <header id="top">
     <div class="bar">
         <a class="logo" href="#top" aria-label="Tsung-Hao Tseng home">THT<span>.</span></a>
@@ -444,6 +452,8 @@
 
     <script src="animations.js"></script>
     <script src="navigation.js"></script>
+    <script src="wildlife.js"></script>
+    <script src="dive.js"></script>
     <script src="ocean.js"></script>
 </body>
 

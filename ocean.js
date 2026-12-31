@@ -565,6 +565,7 @@
     function playback(stop) {
         paused = stop
         canvas.parentElement.classList.toggle('paused', paused)
+        dive.pause(paused)
         last = 0
         play.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation')
         play.querySelector('path').setAttribute('d', paused ? 'M7 5v14l11-7Z' : 'M8 6v12M16 6v12')
